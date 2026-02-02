@@ -1,0 +1,137 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0a1f0a 0%, #1a3a1a 50%, #0a1f0a 100%);
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #e0e0e0;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #ff6b6b;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 1.2em;
+    color: #8bc34a;
+    margin-bottom: 20px;
+}
+
+.tree-container {
+    margin: 20px auto;
+    max-width: 350px;
+}
+
+.tree {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+}
+
+.tree-layer {
+    fill: #2e7d32;
+    stroke: #1b5e20;
+    stroke-width: 2;
+}
+
+.trunk {
+    fill: #5d4037;
+    stroke: #3e2723;
+    stroke-width: 2;
+}
+
+.star {
+    fill: #ffd700;
+    filter: drop-shadow(0 0 10px #ffd700);
+}
+
+.led {
+    fill: #333;
+    stroke: #555;
+    stroke-width: 1;
+    transition: all 0.3s ease;
+}
+
+.controls {
+    margin: 25px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.btn-start {
+    background: linear-gradient(145deg, #4caf50, #388e3c);
+    color: white;
+}
+
+.btn-start:hover {
+    background: linear-gradient(145deg, #66bb6a, #43a047);
+    transform: scale(1.05);
+}
+
+.btn-stop {
+    background: linear-gradient(145deg, #f44336, #d32f2f);
+    color: white;
+}
+
+.btn-stop:hover {
+    background: linear-gradient(145deg, #ef5350, #e53935);
+    transform: scale(1.05);
+}
+
+.pattern-select {
+    margin: 20px 0;
+}
+
+.pattern-select label {
+    margin-right: 10px;
+    font-size: 1.1em;
+}
+
+.pattern-select select {
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 5px;
+    border: 2px solid #4caf50;
+    background: #1a3a1a;
+    color: #e0e0e0;
+    cursor: pointer;
+}
+
+.status {
+    margin: 20px 0;
+    padding: 10px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 5px;
+    font-size: 1.1em;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #666;
+    font-size: 0.9em;
+}

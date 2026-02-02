@@ -1,0 +1,19 @@
+DAEMON=/srv/gpio_daemon.py
+PIDFILE=/var/run/gpio_daemon.pid
+
+case "$1" in
+    start)
+        echo "Starting GPIO daemon..."
+        nohup /usr/bin/python3 $DAEMON > /dev/null 2>&1 &
+        echo $! > $PIDFILE
+        ;;
+    stop)
+        echo "Stopping GPIO daemon..."
+        [ -f $PIDFILE ] && kill $(cat $PIDFILE) && rm -f $PIDFILE
+        ;;
+    *)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+        ;;
+esac
+exit 0

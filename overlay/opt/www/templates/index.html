@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 2 SI - Internet of Trees</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Tema 2 SI</h1>
+        <h2>Internet of X-Mas Trees</h2>
+        
+        <div class="tree-container">
+            <svg viewBox="0 0 300 400" class="tree">
+                <!-- Triunghiurile din care e format bradul -->
+                <polygon points="150,20 80,120 220,120" class="tree-layer"/>
+                <polygon points="150,70 60,180 240,180" class="tree-layer"/>
+                <polygon points="150,130 40,260 260,260" class="tree-layer"/>
+                <polygon points="150,200 20,340 280,340" class="tree-layer"/>
+
+                <!-- Radacina -->
+                <rect x="125" y="340" width="50" height="50" class="trunk"/>
+
+                <!-- Steaua -->
+                <polygon points="150,5 155,18 170,18 158,26 163,40 150,32 137,40 142,26 130,18 145,18" class="star"/>
+                
+                <!-- Pozitiile ledurilor in brad -->
+                <!-- Primul rand -->
+                <circle id="led0" cx="150" cy="50" r="8" class="led"/>
+                
+                <!-- Randul 2 -->
+                <circle id="led1" cx="120" cy="90" r="8" class="led"/>
+                <circle id="led2" cx="180" cy="90" r="8" class="led"/>
+                
+                <!-- Randul 3 -->
+                <circle id="led3" cx="100" cy="130" r="8" class="led"/>
+                <circle id="led4" cx="150" cy="130" r="8" class="led"/>
+                <circle id="led5" cx="200" cy="130" r="8" class="led"/>
+                
+                <!-- Randul 4 -->
+                <circle id="led6" cx="80" cy="170" r="8" class="led"/>
+                <circle id="led7" cx="130" cy="170" r="8" class="led"/>
+                <circle id="led8" cx="170" cy="170" r="8" class="led"/>
+                <circle id="led9" cx="220" cy="170" r="8" class="led"/>
+                
+                <!-- Randul 5 -->
+                <circle id="led10" cx="60" cy="210" r="8" class="led"/>
+                <circle id="led11" cx="110" cy="210" r="8" class="led"/>
+                <circle id="led12" cx="150" cy="210" r="8" class="led"/>
+                <circle id="led13" cx="190" cy="210" r="8" class="led"/>
+                <circle id="led14" cx="240" cy="210" r="8" class="led"/>
+                
+                <!-- Randul 6 -->
+                <circle id="led15" cx="50" cy="260" r="8" class="led"/>
+                <circle id="led16" cx="100" cy="260" r="8" class="led"/>
+                <circle id="led17" cx="150" cy="260" r="8" class="led"/>
+                <circle id="led18" cx="200" cy="260" r="8" class="led"/>
+                <circle id="led19" cx="250" cy="260" r="8" class="led"/>
+            </svg>
+        </div>
+        
+        <div class="controls">
+            <button id="startBtn" class="btn btn-start" onclick="startAnimation()">Start</button>
+            <button id="stopBtn" class="btn btn-stop" onclick="stopAnimation()">Stop</button>
+        </div>
+        
+        <div class="pattern-select">
+            <label for="pattern">Pattern:</label>
+            <select id="pattern" onchange="changePattern()">
+                <option value="chase">Chase</option>
+                <option value="blink">Blink</option>
+                <option value="random">Random</option>
+                <option value="alternate">Alternate</option>
+            </select>
+        </div>
+        
+        <div class="status">
+            <span id="statusText">Status: Stopped</span>
+        </div>
+    </div>
+
+    <script>
+        const LED_COLORS = {
+            red: "#ff0000",
+            green: "#00ff00",
+            blue: "#0000ff",
+            yellow: "#ffff00",
+            magenta: "#ff00ff",
+            cyan: "#00ffff"
+        };
+
+        function updateLEDs(leds) {
+            for (let i = 0; i < leds.length && i < 20; i++) {
+                const led = document.getElementById("led" + i);
+
+                if (led) {
+                    const color = LED_COLORS[leds[i].color] || "#ff0000";
+
+                    if (leds[i].on) {
+                        led.style.fill = color;
+                        led.style.filter = "drop-shadow(0 0 10px " + color + ")";
+                    } else {
+
+                        led.style.fill = "#333";
+                        led.style.filter = "none";
+                    }
+                }
+            }
+        }
+
+        function updateStatus() {
+            fetch("/api/status")
+                .then(response => response.json())
+                .then(data => {
+                    updateLEDs(data.leds);
+
+                    document.getElementById("statusText").textContent = 
+                        "Status: " + (data.running ? "Running" : "Stopped") + 
+                        " | Pattern: " + data.pattern;
+                    document.getElementById("pattern").value = data.pattern;
+                })
+
+                .catch(err => console.error("Error:", err));
+        }
+
+        function startAnimation() {
+            fetch("/api/start", { method: "POST" })
+                .then(() => updateStatus())
+                .catch(err => console.error("Error:", err));
+        }
+
+        function stopAnimation() {
+            fetch("/api/stop", { method: "POST" })
+                .then(() => updateStatus())
+                .catch(err => console.error("Error:", err));
+        }
+
+        function changePattern() {
+            const pattern = document.getElementById("pattern").value;
+            fetch("/api/pattern", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ pattern: pattern })
+            })
+                .then(() => updateStatus())
+                .catch(err => console.error("Error:", err));
+        }
+
+        setInterval(updateStatus, 2000);
+        updateStatus();
+    </script>
+</body>
+</html>
